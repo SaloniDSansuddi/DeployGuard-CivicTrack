@@ -1,5 +1,14 @@
+
 venv/
 __pycache__/
 *.pyc
 .env
 .pytest_cache/
+
+# Kubernetes credentials
+helm-kubeconfig
+jenkins-kubeconfig
+
+# Docker and local files
+.git/
+.dockerignore
