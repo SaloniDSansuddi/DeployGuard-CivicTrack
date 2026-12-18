@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -16,8 +17,17 @@ pipeline {
 
         stage('Deploy to Kubernetes') {
             steps {
-                sh 'kubectl set image deployment/civictrack civictrack=civictrack:${BUILD_NUMBER}'
-                sh 'kubectl rollout status deployment/civictrack --timeout=120s'
+                script {
+                    try {
+                        sh 'kubectl set image deployment/civictrack civictrack=civictrack:${BUILD_NUMBER}'
+                        sh 'kubectl rollout status deployment/civictrack --timeout=120s'
+                    } catch (Exception e) {
+                        echo 'Deployment failed! Starting automatic rollback...'
+                        sh 'kubectl rollout undo deployment/civictrack'
+                        sh 'kubectl rollout status deployment/civictrack --timeout=120s'
+                        error 'Deployment failed. Previous version restored.'
+                    }
+                }
             }
         }
 
