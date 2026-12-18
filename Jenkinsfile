@@ -19,7 +19,7 @@ pipeline {
             steps {
                 script {
                     try {
-                        sh 'kubectl set image deployment/civictrack civictrack=civictrack:${BUILD_NUMBER}'
+                        sh 'kubectl set image deployment/civictrack civictrack=civictrack:${BUILD_NUMBER}-bad'
                         sh 'kubectl rollout status deployment/civictrack --timeout=120s'
                     } catch (Exception e) {
                         echo 'Deployment failed! Starting automatic rollback...'
