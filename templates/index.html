@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTrack | Citizen Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">CivicTrack</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#report">Report Issue</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Your City, Your Voice</h1>
+        <p>Report civic issues and help us build a cleaner, safer and better community.</p>
+        <a href="#report" class="hero-button">Report an Issue</a>
+    </section>
+
+    <section class="categories" id="categories">
+        <h2>What would you like to report?</h2>
+        <p>Select a category for your civic complaint.</p>
+
+        <div class="category-container">
+            <div class="category-card">
+                <span>🚧</span>
+                <h3>Road Damage</h3>
+                <p>Potholes and damaged roads</p>
+            </div>
+
+            <div class="category-card">
+                <span>💡</span>
+                <h3>Street Lights</h3>
+                <p>Broken or non-working lights</p>
+            </div>
+
+            <div class="category-card">
+                <span>🗑️</span>
+                <h3>Waste Management</h3>
+                <p>Garbage and sanitation issues</p>
+            </div>
+
+            <div class="category-card">
+                <span>🚰</span>
+                <h3>Water Supply</h3>
+                <p>Water leakage and supply issues</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="report" id="report">
+        <h2>Report a Civic Issue</h2>
+        <p>Fill in the details below to submit your complaint.</p>
+
+        <form action="/submit" method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <label>Complaint Category</label>
+            <select name="category" required>
+                <option value="">Select a category</option>
+                <option>Road Damage</option>
+                <option>Street Lights</option>
+                <option>Waste Management</option>
+                <option>Water Supply</option>
+                <option>Other</option>
+            </select>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Enter issue location" required>
+
+            <label>Complaint Description</label>
+            <textarea name="description" rows="5" placeholder="Describe the issue..." required></textarea>
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About CivicTrack</h2>
+        <p>
+            CivicTrack is a citizen-focused platform that makes it easier
+            to report local issues and contribute to improving our community.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 CivicTrack | Building Better Communities Together</p>
+    </footer>
+
+</body>
+</html>
